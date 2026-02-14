@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Anh: Family Barbecue Full IPA Set (79 Q&A)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .ipa { color: #64748b; font-size: 0.85em; font-family: 'Lucida Sans Unicode', sans-serif; margin-top: 2px; }
+        .translation { color: #059669; font-style: italic; font-size: 0.9em; margin-top: 2px; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #10b981; border-radius: 10px; }
+        .qa-card { transition: all 0.2s; border: 1px solid #e2e8f0; background: white; }
+        .qa-card:hover { border-left-width: 6px; border-left-color: #10b981; transform: translateX(4px); }
+        .part-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.9); backdrop-filter: blur(4px); }
+    </style>
+</head>
+<body class="p-2 md:p-6">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-green-600 to-emerald-700 p-8 text-white text-center">
+            <h1 class="text-3xl font-black uppercase tracking-tight">Family Barbecue Master Class</h1>
+            <p class="opacity-90 font-medium mt-2">Đầy đủ 79 câu có phiên âm IPA (14 gốc + 65 Flashcards)</p>
+        </div>
+
+        <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Sidebar -->
+            <div class="lg:col-span-4">
+                <div class="sticky top-6 space-y-4">
+                    <div class="rounded-2xl overflow-hidden shadow-md border-2 border-green-100">
+                        <img src="barbecue.jpg" alt="Family Barbecue" class="w-full object-cover" onerror="this.src='barbecue_goc.png'">
+                    </div>
+                    <div class="bg-amber-50 p-5 rounded-2xl border border-amber-100">
+                        <h3 class="text-amber-800 font-bold mb-2">💡 Tác giả</h3>
+                        <p class="text-sm text-amber-700 leading-relaxed">
+                            Được thiết kế bởi Candy Pham.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="lg:col-span-8 h-[80vh] overflow-y-auto pr-2 custom-scrollbar">
+                <div class="space-y-12">
+                    <!-- PHẦN 1 -->
+                    <section id="part1">
+                        <div class="part-header flex items-center mb-6 border-b pb-2 pt-2">
+                            <span class="bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase mr-3">Phần 1</span>
+                            <h2 class="text-xl font-bold text-gray-800">14 Câu Hội Thoại Gốc</h2>
+                        </div>
+                        <div id="original-list" class="space-y-4"></div>
+                    </section>
+
+                    <!-- PHẦN 2 -->
+                    <section id="part2">
+                        <div class="part-header flex items-center mb-6 border-b pb-2 pt-2">
+                            <span class="bg-emerald-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase mr-3">Phần 2</span>
+                            <h2 class="text-xl font-bold text-gray-800">65 Flashcards (Có IPA)</h2>
+                        </div>
+                        <div id="extended-list" class="space-y-4"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const originals = [
+		    { a: "What can you see in a picture?", a_ipa: "/wʌt kæn juː siː ɪn ə ˈpɪktʃər/", a_vi: "Bạn có thể thấy gì trong bức tranh?", b: "I can see a family having a barbecue in a garden.", b_ipa: "/aɪ kæn siː ə ˈfæməli ˈhævɪŋ ə ˈbɑːrbɪkjuː ɪn ə ˈɡɑːrdn/", b_vi: "Tôi có thể thấy một gia đình đang tổ chức tiệc nướng trong vườn." },
+            { a: "How many people are there in the picture?", a_ipa: "/haʊ ˈmeni ˈpiːpl ɑːr ðeər ɪn ðə ˈpɪktʃər/", a_vi: "Có bao nhiêu người trong bức tranh?", b: "There are five people in the picture.", b_ipa: "/ðeər ɑːr faɪv ˈpiːpl ɪn ðə ˈpɪktʃər/", b_vi: "Có năm người trong bức tranh." },
+            { a: "What is the man doing?", a_ipa: "/wʌt ɪz ðə mæn ˈduːɪŋ/", a_vi: "Người đàn ông đang làm gì?", b: "The man is grilling the sausages.", b_ipa: "/ðə mæn ɪz ˈɡrɪlɪŋ ðə ˈsɔːsɪdʒɪz/", b_vi: "Người đàn ông đang nướng xúc xích." },
+            { a: "What is he grilling on?", a_ipa: "/wʌt ɪz hi ˈɡrɪlɪŋ ɒn/", a_vi: "Ông ấy đang nướng trên cái gì?", b: "He is grilling on a grill.", b_ipa: "/hi ɪz ˈɡrɪlɪŋ ɒn ə ɡrɪl/", b_vi: "Ông ấy đang nướng trên vỉ nướng." },
+            { a: "What is under the barbecue grill?", a_ipa: "/wʌt ɪz ˈʌndər ðə ˈbɑːrbɪkjuː ɡrɪl/", a_vi: "Bên dưới vỉ nướng là gì?", b: "There is a pile of burning charcoal.", b_ipa: "/ðeər ɪz ə paɪl ʌv ˈbɜːrnɪŋ ˈtʃɑːrkoʊl/", b_vi: "Có một đống than đang cháy." },
+            { a: "What is the girl doing?", a_ipa: "/wʌt ɪz ðə ɡɜːrl ˈduːɪŋ/", a_vi: "Cô bé đang làm gì?", b: "The girl is serving food on the table.", b_ipa: "/ðə ɡɜːrl ɪz ˈsɜːrvɪŋ fuːd ɒn ðə ˈteɪbl/", b_vi: "Cô bé đang dọn thức ăn lên bàn." },
+            { a: "What is the boy doing?", a_ipa: "/wʌt ɪz ðə bɔɪ ˈduːɪŋ/", a_vi: "Cậu bé đang làm gì?", b: "The boy is holding a glass of juice and watching his parents.", b_ipa: "/ðə bɔɪ ɪz ˈhoʊldɪŋ ə ɡlæs ʌv dʒuːs ænd ˈwɒtʃɪŋ hɪz ˈpeərənts/", b_vi: "Cậu bé đang cầm một ly nước trái cây và nhìn bố mẹ mình." },
+            { a: "What is this boy wearing?", a_ipa: "/wʌt ɪz ðɪs bɔɪ ˈweərɪŋ/", a_vi: "Cậu bé này đang mặc gì?", b: "This boy is wearing overalls, a white t-shirt, a pair of socks, and a pair of shoes.", b_ipa: "/ðɪs bɔɪ ɪz ˈweərɪŋ ˈoʊvərɔːlz, ə waɪt ˈtiːʃɜːrt, ə peər ʌv sɒks, ænd ə peər ʌv ʃuːz/", b_vi: "Cậu bé này mặc quần yếm, áo thun trắng, đi tất và giày." },
+            { a: "What is the man holding?", a_ipa: "/wʌt ɪz ðə mæn ˈhoʊldɪŋ/", a_vi: "Người đàn ông đang cầm gì?", b: "The man is holding a plate, a burger, and a pair of tongs.", b_ipa: "/ðə mæn ɪz ˈhoʊldɪŋ ə pleɪt, ə ˈbɜːrɡər, ænd ə peər ʌv tɒŋz/", b_vi: "Người đàn ông đang cầm một chiếc đĩa, một chiếc bánh mì kẹp thịt và một cái kẹp." },
+            { a: "What is the woman wearing?", a_ipa: "/wʌt ɪz ðə ˈwʊmən ˈweərɪŋ/", a_vi: "Người phụ nữ đang mặc gì?", b: "The woman is wearing a dress with some dots and a pair of high heels.", b_ipa: "/ðə ˈwʊmən ɪz ˈweərɪŋ ə dres wɪð sʌm dɒts ænd ə peər ʌv haɪ hiːlz/", b_vi: "Người phụ nữ đang mặc một chiếc váy chấm bi và đi giày cao gót." },
+            { a: "What is the man wearing?", a_ipa: "/wʌt ɪz ðə mæn ˈweərɪŋ/", a_vi: "Người đàn ông đang mặc gì?", b: "The man is wearing a hat, a shirt, trousers, a pair of shoes, and a belt.", b_ipa: "/ðə mæn ɪz ˈweərɪŋ ə hæt, ə ʃɜːrt, ˈtraʊzərz, ə peər ʌv ʃuːz, ænd ə belt/", b_vi: "Người đàn ông đang đội mũ, mặc áo sơ mi, quần tây, đi giày và thắt lưng." },
+            { a: "Where are they?", a_ipa: "/weər ɑːr ðeɪ/", a_vi: "Họ đang ở đâu?", b: "They are in a garden.", b_ipa: "/ðeɪ ɑːr ɪn ə ˈɡɑːrdn/", b_vi: "Họ đang ở trong một khu vườn." },
+            { a: "What is around the garden?", a_ipa: "/wʌt ɪz əˈraʊnd ðə ˈɡɑːrdn/", a_vi: "Xung quanh khu vườn có gì?", b: "There is a fence and flowers around the garden.", b_ipa: "/ðeər ɪz ə fens ænd ˈflaʊərz əˈraʊnd ðə ˈɡɑːrdn/", b_vi: "Có một hàng rào và hoa xung quanh khu vườn." },
+            { a: "What can you see on the table?", a_ipa: "/wʌt kæn juː siː ɒn ðə ˈteɪbl/", a_vi: "Bạn có thể thấy gì trên bàn?", b: "I can see a bottle of juice and chips.", b_ipa: "/aɪ kæn siː ə ˈbɒtl ʌv dʒuːs ænd tʃɪps/", b_vi: "Tôi có thể thấy một chai nước trái cây và khoai tây chiên." }
+        ];
+
+        const extended = [
+            { q: "What activity is the family participating in together in the garden?", q_ipa: "/wʌt ækˈtɪvɪti ɪz ðə ˈfæmɪli pɑːrˈtɪsɪpeɪtɪŋ ɪn təˈɡeðər ɪn ðə ˈɡɑːrdn/", a: "A barbecue", a_ipa: "/ə ˈbɑːrbɪkjuː/", vi_q: "Gia đình đang tham gia hoạt động gì cùng nhau trong vườn?", vi_a: "Tiệc nướng." },
+            { q: "How many total people are depicted in the barbecue scene?", q_ipa: "/haʊ ˈmeni ˈtoʊtl ˈpiːpl ɑːr dɪˈpɪktɪd ɪn ðə ˈbɑːrbɪkjuː siːn/", a: "Five", a_ipa: "/faɪv/", vi_q: "Có tổng cộng bao nhiêu người trong cảnh tiệc nướng?", vi_a: "Năm." },
+            { q: "Where is the family barbecue taking place?", q_ipa: "/weər ɪz ðə ˈfæmɪli ˈbɑːrbɪkjuː ˈteɪkɪŋ pleɪs/", a: "In a garden", a_ipa: "/ɪn ə ˈɡɑːrdn/", vi_q: "Bữa tiệc nướng diễn ra ở đâu?", vi_a: "Trong vườn." },
+            { q: "What specific type of meat is the man cooking on the grill?", q_ipa: "/wʌt spəˈsɪfɪk taɪp ʌv miːt ɪz ðə mæn ˈkʊkɪŋ ɒn ðə ɡrɪl/", a: "Sausages", a_ipa: "/ˈsɔːsɪdʒɪz/", vi_q: "Người đàn ông nướng loại thịt cụ thể nào?", vi_a: "Xúc xích." },
+            { q: "What piece of equipment is being used to cook the sausages?", q_ipa: "/wʌt piːs ʌv ɪˈkwɪpmənt ɪz ˈbiːɪŋ juːzd tuː kʊk ðə ˈsɔːsɪdʒɪz/", a: "A barbecue grill", a_ipa: "/ə ˈbɑːrbɪkjuː ɡrɪl/", vi_q: "Thiết bị nào dùng để nấu xúc xích?", vi_a: "Vỉ nướng barbecue." },
+            { q: "What is the source of heat located underneath the barbecue grill?", q_ipa: "/wʌt ɪz ðə sɔːrs ʌv hiːt loʊˈkeɪtɪd ˌʌndərˈniːθ ðə ˈbɑːrbɪkjuː ɡrɪl/", a: "A pile of burning charcoal", a_ipa: "/ə paɪl ʌv ˈbɜːrnɪŋ ˈʃɑːrkoʊl/", vi_q: "Nguồn nhiệt bên dưới vỉ nướng là gì?", vi_a: "Một đống than đang cháy." },
+            { q: "What is the girl's primary action in the picture?", q_ipa: "/wʌt ɪz ðə ɡɜːrlz ˈpraɪmeri ˈækʃn ɪn ðə ˈpɪktʃər/", a: "Serving food on the table", a_ipa: "/ˈsɜːrvɪŋ fuːd ɒn ðə ˈteɪbl/", vi_q: "Hành động chính của cô bé là gì?", vi_a: "Dọn thức ăn lên bàn." },
+            { q: "What is the boy in the blue overalls holding while he watches his parents?", q_ipa: "/wʌt ɪz ðə bɔɪ ɪn ðə bluː ˈoʊvərɔːlz ˈhoʊldɪŋ waɪl hi ˈwɒtʃɪz hɪz ˈpeərənts/", a: "A glass of juice", a_ipa: "/ə ɡlæs ʌv dʒuːs/", vi_q: "Cậu bé yếm xanh đang cầm gì?", vi_a: "Một ly nước trái cây." },
+            { q: "What garment is the boy wearing over his white t-shirt?", q_ipa: "/wʌt ˈɡɑːrmənt ɪz ðə bɔɪ ˈweərɪŋ ˈoʊvər hɪz waɪt ˈtiːʃɜːrt/", a: "Overalls", a_ipa: "/ˈoʊvərɔːlz/", vi_q: "Cậu bé mặc gì ngoài áo thun trắng?", vi_a: "Quần yếm." },
+            { q: "Besides a white t-shirt and overalls, what else is the boy wearing on his feet?", q_ipa: "/bɪˈsaɪdz ə waɪt ˈtiːʃɜːrt ænd ˈoʊvərɔːlz wʌt els ɪz ðə bɔɪ ˈweərɪŋ ɒn hɪz fiːt/", a: "A pair of socks and a pair of shoes", a_ipa: "/ə peər ʌv sɒks ænd ə peər ʌv ʃuːz/", vi_q: "Ngoài áo thun và yếm, cậu bé đeo gì ở chân?", vi_a: "Tất và giày." },
+            { q: "What three items is the man holding in his hands?", q_ipa: "/wʌt θriː ˈaɪtəmz ɪz ðə mæn ˈhoʊldɪŋ ɪn hɪz hændz/", a: "A plate, a burger, and a pair of tongs", a_ipa: "/ə pleɪt ə ˈbɜːrɡər ænd ə peər ʌv tɒŋz/", vi_q: "Ba món đồ trên tay người đàn ông?", vi_a: "Đĩa, burger và kẹp." },
+            { q: "What kind of clothing is the woman wearing?", q_ipa: "/wʌt kaɪnd ʌv ˈkloʊðɪŋ ɪz ðə ˈwʊmən ˈweərɪŋ/", a: "A dress with dots", a_ipa: "/ə dres wɪð dɒts/", vi_q: "Người phụ nữ mặc loại trang phục nào?", vi_a: "Váy chấm bi." },
+            { q: "What type of footwear is the woman wearing?", q_ipa: "/wʌt taɪp ʌv ˈfʊtweər ɪz ðə ˈwʊmən ˈweərɪŋ/", a: "A pair of high heels", a_ipa: "/ə peər ʌv haɪ hiːlz/", vi_q: "Người phụ nữ đi loại giày nào?", vi_a: "Giày cao gót." },
+            { q: "What is the man wearing on his head?", q_ipa: "/wʌt ɪz ðə mæn ˈweərɪŋ ɒn hɪz hed/", a: "A hat", a_ipa: "/ə hæt/", vi_q: "Người đàn ông đội gì trên đầu?", vi_a: "Mũ." },
+            { q: "What accessories and clothing items make up the man's outfit?", q_ipa: "/wʌt ækˈsesəriz ænd ˈkloʊðɪŋ ˈaɪtəmz meɪk ʌp ðə mænz ˈaʊtfɪt/", a: "A hat, a shirt, trousers, a belt, and a pair of shoes", a_ipa: "/ə hæt ə ʃɜːrt ˈtraʊzərz ə belt ænd ə peər ʌv ʃuːz/", vi_q: "Trang phục người đàn ông gồm những gì?", vi_a: "Mũ, áo, quần, thắt lưng, giày." },
+            { q: "What structure surrounds the garden perimeter?", q_ipa: "/wʌt ˈstrʌktʃər səˈraʊndz ðə ˈɡɑːrdn pəˈrɪmɪtər/", a: "A fence", a_ipa: "/ə fens/", vi_q: "Cấu trúc nào bao quanh vườn?", vi_a: "Hàng rào." },
+            { q: "Aside from the fence, what else is growing around the garden?", q_ipa: "/əˈsaɪd frɒm ðə fens wʌt els ɪz ˈɡroʊɪŋ əˈraʊnd ðə ˈɡɑːrdn/", a: "Flowers", a_ipa: "/ˈflaʊərz/", vi_q: "Ngoài hàng rào, còn gì mọc quanh vườn?", vi_a: "Hoa." },
+            { q: "What two items are clearly visible on the outdoor table?", q_ipa: "/wʌt tuː ˈaɪtəmz ɑːr ˈklɪərli ˈvɪzəbl ɒn ðə ˈaʊtdɔːr ˈteɪbl/", a: "A bottle of juice and chips", a_ipa: "/ə ˈbɒtl ʌv dʒuːs ænd tʃɪps/", vi_q: "Hai món đồ nào thấy rõ trên bàn?", vi_a: "Chai nước trái cây và khoai tây chiên." },
+            { q: "The man is grilling _____ on a grill.", q_ipa: "/ðə mæn ɪz ˈɡrɪlɪŋ _____ ɒn ə ɡrɪl/", a: "Sausages", a_ipa: "/ˈsɔːsɪdʒɪz/", vi_q: "Người đàn ông đang nướng _____ trên vỉ.", vi_a: "Xúc xích." },
+            { q: "The woman's dress is decorated with a _____ pattern.", q_ipa: "/ðə ˈwʊmənz dres ɪz ˈdekəreɪtɪd wɪð ə _____ ˈpætərn/", a: "Dotted", a_ipa: "/ˈdɒtɪd/", vi_q: "Váy người phụ nữ có họa tiết _____.", vi_a: "Chấm bi." },
+            { q: "The boy is watching his parents while holding a glass of _____.", q_ipa: "/ðə bɔɪ ɪz ˈwɒtʃɪŋ hɪz ˈpeərənts waɪl ˈhoʊldɪŋ ə ɡlæs ʌv _____/", a: "Juice", a_ipa: "/dʒuːs/", vi_q: "Cậu bé nhìn bố mẹ khi cầm ly _____.", vi_a: "Nước trái cây." },
+            { q: "There is a pile of burning _____ under the barbecue grill.", q_ipa: "/ðeər ɪz ə paɪl ʌv ˈbɜːrnɪŋ _____ ˈʌndər ðə ˈbɑːrbɪkjuː ɡrɪl/", a: "Charcoal", a_ipa: "/ˈtʃɑːrkoʊl/", vi_q: "Có đống _____ đang cháy dưới vỉ.", vi_a: "Than." },
+            { q: "Term: Tongs", q_ipa: "/tɜːrm tɒŋz/", a: "A tool used for gripping and lifting objects.", a_ipa: "/ə tuːl juːzd fɔːr ˈɡrɪpɪŋ ænd ˈlɪftɪŋ ˈɒbdʒɪkts/", vi_q: "Thuật ngữ: Tongs", vi_a: "Dụng cụ dùng để kẹp và nhấc đồ vật." },
+            { q: "Term: Overalls", q_ipa: "/tɜːrm ˈoʊvərɔːlz/", a: "A garment consisting of trousers with shoulder straps.", a_ipa: "/ə ˈɡɑːrmənt kənˈsɪstɪŋ ʌv ˈtraʊzərz wɪð ˈʃoʊldər stræps/", vi_q: "Thuật ngữ: Overalls", vi_a: "Quần yếm có dây đeo vai." },
+            { q: "Term: Garden", q_ipa: "/tɜːrm ˈɡɑːrdn/", a: "The outdoor area for the family barbecue.", a_ipa: "/ðə ˈaʊtdɔːr ˈeəriə fɔːr ðə ˈfæmɪli ˈbɑːrbɪkjuː/", vi_q: "Thuật ngữ: Garden", vi_a: "Khu vực ngoài trời cho tiệc nướng gia đình." },
+            { q: "What is the man using to keep his trousers in place?", q_ipa: "/wʌt ɪz ðə mæn ˈjuːzɪŋ tuː kiːp hɪz ˈtraʊzərz ɪn pleɪs/", a: "A belt", a_ipa: "/ə belt/", vi_q: "Người đàn ông dùng gì để giữ quần?", vi_a: "Thắt lưng." },
+            { q: "How many adults are in the picture?", q_ipa: "/haʊ ˈmeni ˈædʌlts ɑːr ɪn ðə ˈpɪktʃər/", a: "Two", a_ipa: "/tuː/", vi_q: "Có bao nhiêu người lớn?", vi_a: "Hai." },
+            { q: "How many children are present in the garden scene?", q_ipa: "/haʊ ˈmeni ˈtʃɪldrən ɑːr ˈpreznt ɪn ðə ˈɡɑːrdn siːn/", a: "Three", a_ipa: "/θriː/", vi_q: "Có bao nhiêu trẻ em?", vi_a: "Ba." },
+            { q: "What color is the t-shirt the boy in overalls is wearing?", q_ipa: "/wʌt ˈkʌlər ɪz ðə ˈtiːʃɜːrt ðə bɔɪ ɪn ˈoʊvərɔːlz ɪz ˈweərɪŋ/", a: "White", a_ipa: "/waɪt/", vi_q: "Áo thun cậu bé mặc màu gì?", vi_a: "Trắng." },
+            { q: "What is the woman doing with the pair of tongs?", q_ipa: "/wʌt ɪz ðə ˈwʊmən ˈduːɪŋ wɪð ðə peər ʌv tɒŋz/", a: "Grilling or turning the sausages", a_ipa: "/ˈɡrɪlɪŋ ɔːr ˈtɜːrnɪŋ ðə ˈsɔːsɪdʒɪz/", vi_q: "Người phụ nữ làm gì với cái kẹp?", vi_a: "Nướng hoặc lật xúc xích." },
+            { q: "Where are the chips located in the scene?", q_ipa: "/weər ɑːr ðə tʃɪps loʊˈkeɪtɪd ɪn ðə siːn/", a: "On the table", a_ipa: "/ɒn ðə ˈteɪbl/", vi_q: "Khoai tây chiên nằm ở đâu?", vi_a: "Trên bàn." },
+            { q: "What is the man wearing on his legs?", q_ipa: "/wʌt ɪz ðə mæn ˈweərɪŋ ɒn hɪz leɡz/", a: "Trousers", a_ipa: "/ˈtraʊzərz/", vi_q: "Người đàn ông mặc gì ở chân?", vi_a: "Quần tây." },
+            { q: "What item is the woman holding in her left hand while grilling?", q_ipa: "/wʌt ˈaɪtəm ɪz ðə ˈwʊmən ˈhoʊldɪŋ ɪn hɜːr left hænd waɪl ˈɡrɪlɪŋ/", a: "A plate with burgers", a_ipa: "/ə pleɪt wɪð ˈbɜːrɡərz/", vi_q: "Người phụ nữ cầm gì ở tay trái?", vi_a: "Đĩa đựng burger." },
+            { q: "What is the man holding in his right hand to cook the sausages?", q_ipa: "/wʌt ɪz ðə mæn ˈhoʊldɪŋ ɪn hɪz raɪt hænd tuː kʊk ðə ˈsɔːsɪdʒɪz/", a: "A pair of tongs", a_ipa: "/ə peər ʌv tɒŋz/", vi_q: "Người đàn ông cầm gì ở tay phải?", vi_a: "Một cái kẹp." },
+            { q: "The girl is _____ food on the table.", q_ipa: "/ðə ɡɜːrl ɪz _____ fuːd ɒn ðə ˈteɪbl/", a: "Serving", a_ipa: "/ˈsɜːrvɪŋ/", vi_q: "Cô bé đang _____ thức ăn lên bàn.", vi_a: "Dọn." },
+            { q: "What is the weather or time of day like?", q_ipa: "/wʌt ɪz ðə ˈweðər ɔːr taɪm ʌv deɪ laɪk/", a: "Sunny and daytime", a_ipa: "/ˈsʌni ænd ˈdeɪtaɪm/", vi_q: "Thời tiết hoặc thời gian như thế nào?", vi_a: "Nắng và ban ngày." },
+            { q: "What is the man holding on his plate?", q_ipa: "/wʌt ɪz ðə mæn ˈhoʊldɪŋ ɒn hɪz pleɪt/", a: "A burger", a_ipa: "/ə ˈbɜːrɡər/", vi_q: "Người đàn ông để gì trên đĩa?", vi_a: "Một cái burger." },
+            { q: "What color are the socks the boy is wearing?", q_ipa: "/wʌt ˈkʌlər ɑːr ðə sɒks ðə bɔɪ ɪz ˈweərɪŋ/", a: "White", a_ipa: "/waɪt/", vi_q: "Vớ cậu bé màu gì?", vi_a: "Trắng." },
+            { q: "What kind of juice container is on the table?", q_ipa: "/wʌt kaɪnd ʌv dʒuːs kənˈteɪnər ɪz ɒn ðə ˈteɪbl/", a: "A bottle", a_ipa: "/ə ˈbɒtl/", vi_q: "Đồ đựng nước trái cây là gì?", vi_a: "Một cái chai." },
+            { q: "The boy is wearing _____, a white t-shirt, socks, and shoes.", q_ipa: "/ðə bɔɪ ɪz ˈweərɪŋ _____ ə waɪt ˈtiːʃɜːrt sɒks ænd ʃuːz/", a: "Overalls", a_ipa: "/ˈoʊvərɔːlz/", vi_q: "Cậu bé mặc _____, áo thun, tất và giày.", vi_a: "Quần yếm." },
+            { q: "What is the man wearing on his torso?", q_ipa: "/wʌt ɪz ðə mæn ˈweərɪŋ ɒn hɪz ˈtɔːrsoʊ/", a: "A shirt", a_ipa: "/ə ʃɜːrt/", vi_q: "Người đàn ông mặc gì ở thân trên?", vi_a: "Áo sơ mi." },
+            { q: "What is the girl's location relative to the table?", q_ipa: "/wʌt ɪz ðə ɡɜːrlz loʊˈkeɪʃn ˈrelətɪv tuː ðə ˈteɪbl/", a: "She is standing at the table.", a_ipa: "/ʃi ɪz ˈstændɪŋ æt ðə ˈteɪbl/", vi_q: "Vị trí cô bé so với cái bàn?", vi_a: "Đứng cạnh bàn." },
+            { q: "What is the material used for the heat under the grill?", q_ipa: "/wʌt ɪz ðə məˈtɪəriəl juːzd fɔːr ðə hiːt ˈʌndər ðə ɡrɪl/", a: "Charcoal", a_ipa: "/ˈtʃɑːrkoʊl/", vi_q: "Vật liệu tạo nhiệt là gì?", vi_a: "Than." },
+            { q: "What pattern is on the girl's dress?", q_ipa: "/wʌt ˈpætərn ɪz ɒn ðə ɡɜːrlz dres/", a: "Checks or light patterns", a_ipa: "/tʃeks ɔːr laɪt ˈpætərnz/", vi_q: "Họa tiết trên váy cô bé?", vi_a: "Kẻ ô hoặc họa tiết nhẹ." },
+            { q: "How many wheels are visible on the barbecue grill?", q_ipa: "/haʊ ˈmeni wiːlz ɑːr ˈvɪzəbl ɒn ðə ˈbɑːrbɪkjuː ɡrɪl/", a: "Two", a_ipa: "/tuː/", vi_q: "Mấy bánh xe trên lò nướng?", vi_a: "Hai." },
+            { q: "What color are the flowers in the garden?", q_ipa: "/wʌt ˈkʌlər ɑːr ðə ˈflaʊərz ɪn ðə ˈɡɑːrdn/", a: "Red or pink", a_ipa: "/red ɔːr pɪŋk/", vi_q: "Hoa trong vườn màu gì?", vi_a: "Đỏ hoặc hồng." },
+            { q: "What color is the fence in the background?", q_ipa: "/wʌt ˈkʌlər ɪz ðə fens ɪn ðə ˈbækɡraʊnd/", a: "White", a_ipa: "/waɪt/", vi_q: "Hàng rào phía sau màu gì?", vi_a: "Trắng." },
+            { q: "What is the man's main job at the barbecue?", q_ipa: "/wʌt ɪz ðə mænz meɪn dʒɒb æt ðə ˈbɑːrbɪkjuː/", a: "Grilling the sausages", a_ipa: "/ˈɡrɪlɪŋ ðə ˈsɔːsɪdʒɪz/", vi_q: "Việc chính của người đàn ông?", vi_a: "Nướng xúc xích." },
+            { q: "The woman is wearing a dress and a pair of _____. ", q_ipa: "/ðə ˈwʊmən ɪz ˈweərɪŋ ə dres ænd ə peər ʌv _____/", a: "High heels", a_ipa: "/haɪ hiːlz/", vi_q: "Người phụ nữ mặc váy và đi một đôi _____.", vi_a: "Giày cao gót." },
+            { q: "What is the boy in the red overalls doing?", q_ipa: "/wʌt ɪz ðə bɔɪ ɪn ðə red ˈoʊvərɔːlz ˈduːɪŋ/", a: "Eating or holding a small piece of food", a_ipa: "/ˈiːtɪŋ ɔːr ˈhoʊldɪŋ ə smɔːl piːs ʌv fuːd/", vi_q: "Cậu bé yếm đỏ đang làm gì?", vi_a: "Ăn hoặc cầm mẩu đồ ăn." },
+            { q: "Where are the sausages being cooked?", q_ipa: "/weər ɑːr ðə ˈsɔːsɪdʒɪz ˈbiːɪŋ kʊkt/", a: "On the grill", a_ipa: "/ɒn ðə ɡrɪl/", vi_q: "Xúc xích được nấu ở đâu?", vi_a: "Trên vỉ nướng." },
+            { q: "Who is watching their parents while holding a glass?", q_ipa: "/huː ɪz ˈwɒtʃɪŋ ðeər ˈpeərənts waɪl ˈhoʊldɪŋ ə ɡlæs/", a: "The boy in blue overalls", a_ipa: "/ðə bɔɪ ɪn bluː ˈoʊvərɔːlz/", vi_q: "Ai đang nhìn bố mẹ khi cầm ly?", vi_a: "Cậu bé yếm xanh." },
+            { q: "The family is having a _____ in a garden.", q_ipa: "/ðə ˈfæmɪli ɪz ˈhævɪŋ ə _____ ɪn ə ˈɡɑːrdn/", a: "Barbecue", a_ipa: "/ˈbɑːrbɪkjuː/", vi_q: "Gia đình đang ăn _____ trong vườn.", vi_a: "Tiệc nướng." },
+            { q: "What is the man holding that contains a burger?", q_ipa: "/wʌt ɪz ðə mæn ˈhoʊldɪŋ ðæt kənˈteɪnz ə ˈbɜːrɡər/", a: "A plate", a_ipa: "/ə pleɪt/", vi_q: "Người đàn ông cầm gì đựng burger?", vi_a: "Một cái đĩa." },
+            { q: "The _____ is holding a glass of juice.", q_ipa: "/ðə _____ ɪz ˈhoʊldɪŋ ə ɡlæs ʌv dʒuːs/", a: "Boy", a_ipa: "/bɔɪ/", vi_q: "_____ đang cầm ly nước trái cây.", vi_a: "Cậu bé." },
+            { q: "What color is the shirt the man is wearing?", q_ipa: "/wʌt ˈkʌlər ɪz ðə ʃɜːrt ðə mæn ɪz ˈweərɪŋ/", a: "White", a_ipa: "/waɪt/", vi_q: "Áo sơ mi người đàn ông màu gì?", vi_a: "Trắng." },
+            { q: "What is the woman doing with the plate she is holding?", q_ipa: "/wʌt ɪz ðə ˈwʊmən ˈduːɪŋ wɪð ðə pleɪt ʃi ɪz ˈhoʊldɪŋ/", a: "Holding burgers while grilling", a_ipa: "/ˈhoʊldɪŋ ˈbɜːrɡərz waɪl ˈɡrɪlɪŋ/", vi_q: "Người phụ nữ làm gì với cái đĩa?", vi_a: "Đựng burger khi đang nướng." },
+            { q: "What color are the man's trousers?", q_ipa: "/wʌt ˈkʌlər ɑːr ðə mænz ˈtraʊzərz/", a: "Brown or tan", a_ipa: "/braʊn ɔːr tæn/", vi_q: "Quần người đàn ông màu gì?", vi_a: "Nâu hoặc vàng nâu." },
+            { q: "The garden is surrounded by a _____ and flowers.", q_ipa: "/ðə ˈɡɑːrdn ɪz səˈraʊndɪd baɪ ə _____ ænd ˈflaʊərz/", a: "Fence", a_ipa: "/fens/", vi_q: "Khu vườn bao quanh bởi _____ và hoa.", vi_a: "Hàng rào." },
+            { q: "What is the man wearing that is made of straw?", q_ipa: "/wʌt ɪz ðə mæn ˈweərɪŋ ðæt ɪz meɪd ʌv strɔː/", a: "His hat", a_ipa: "/hɪz hæt/", vi_q: "Đồ vật làm bằng rơm của người đàn ông?", vi_a: "Mũ." },
+            { q: "What is the boy in blue overalls doing as he watches his parents?", q_ipa: "/wʌt ɪz ðə bɔɪ ɪn bluː ˈoʊvərɔːlz ˈduːɪŋ æz hi ˈwɒtʃɪz hɪz ˈpeərənts/", a: "Holding a glass of juice", a_ipa: "/ˈhoʊldɪŋ ə ɡlæs ʌv dʒuːs/", vi_q: "Cậu bé yếm xanh đang làm gì?", vi_a: "Cầm ly nước trái cây." },
+            { q: "The man is wearing a hat, a shirt, a trouser, and a pair of _____.", q_ipa: "/ðə mæn ɪz ˈweərɪŋ ə hæt ə ʃɜːrt ə ˈtraʊzər ænd ə peər ʌv _____/", a: "Shoes", a_ipa: "/ʃuːz/", vi_q: "Người đàn ông mặc mũ, áo, quần và đôi _____.", vi_a: "Giày." },
+            { q: "What is on the table besides the bottle of juice?", q_ipa: "/wʌt ɪz ɒn ðə ˈteɪbl bɪˈsaɪdz ðə ˈbɒtl ʌv dʒuːs/", a: "Chips", a_ipa: "/tʃɪps/", vi_q: "Trên bàn có gì ngoài chai nước?", vi_a: "Khoai tây chiên." },
+            { q: "Where is the charcoal located?", q_ipa: "/weər ɪz ðə ˈtʃɑːrkoʊl loʊˈkeɪtɪd/", a: "Under the barbecue grill", a_ipa: "/ˈʌndər ðə ˈbɑːrbɪkjuː ɡrɪl/", vi_q: "Than nằm ở đâu?", vi_a: "Dưới vỉ nướng." },
+            { q: "What is the woman's hair color?", q_ipa: "/wʌt ɪz ðə ˈwʊmənz heər ˈkʌlər/", a: "Red or auburn", a_ipa: "/red ɔːr ˈɔːbərn/", vi_q: "Màu tóc người phụ nữ?", vi_a: "Đỏ hoặc nâu đỏ." }
+        ];
+
+        // Render Phần 1
+        const originalList = document.getElementById('original-list');
+        originals.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'qa-card p-4 rounded-2xl shadow-sm';
+            div.innerHTML = `
+                <div class="mb-1 text-xs text-blue-500 font-bold uppercase tracking-wider">Câu ${idx + 1}</div>
+                <div class="mb-3">
+                    <p class="text-blue-700 font-bold text-lg">A: ${item.a}</p>
+                    <p class="ipa">${item.a_ipa}</p>
+                    <p class="translation">(${item.a_vi})</p>
+                </div>
+                <div class="pl-4 border-l-2 border-gray-100">
+                    <p class="text-gray-900 font-semibold text-lg">B: ${item.b}</p>
+                    <p class="ipa">${item.b_ipa}</p>
+                    <p class="translation">(${item.b_vi})</p>
+                </div>
+            `;
+            originalList.appendChild(div);
+        });
+
+        // Render Phần 2
+        const extendedList = document.getElementById('extended-list');
+        extended.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'qa-card p-4 rounded-2xl shadow-sm';
+            div.innerHTML = `
+                <div class="mb-1 text-xs text-emerald-500 font-bold uppercase tracking-wider">Câu ${index + 15}</div>
+                <div class="mb-3">
+                    <p class="text-emerald-700 font-bold text-lg">Q: ${item.q}</p>
+                    <p class="ipa">${item.q_ipa}</p>
+                    <p class="translation">→ ${item.vi_q}</p>
+                </div>
+                <div class="pl-4 border-l-2 border-gray-100">
+                    <p class="text-gray-900 font-semibold text-lg">A: ${item.a}</p>
+                    <p class="ipa">${item.a_ipa}</p>
+                    <p class="translation">→ ${item.vi_a}</p>
+                </div>
+            `;
+            extendedList.appendChild(div);
+        });
+    </script>
+	<h2 class="text-xl font-bold text-gray-800">InfoGraphic</h2>
+	<img src="barbecue.jpg" alt="Family Barbecue" class="w-full object-cover" onerror="this.src='InfoGraphic.png'">
+	<h2 class="text-xl font-bold text-gray-800">Mind Map</h2>
+	<img src="barbecue.jpg" alt="Family Barbecue" class="w-full object-cover" onerror="this.src='MindMap.png'">
+	<h2 class="text-xl font-bold text-gray-800">Video</h2>
+	<video controls>
+	<source src="video.mp4" type="video/mp4">
+	Your browser does not support the video element.
+	</video>
+	<h2 class="text-xl font-bold text-gray-800">Audio</h2>
+	<audio controls src="m4a.m4a" type="audio/m4a"/>
+	
+</video>
+</body>
+</html>
